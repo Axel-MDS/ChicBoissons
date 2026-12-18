@@ -1,0 +1,124 @@
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/outfit";
+
+@import "tailwindcss";
+
+@import "lenis/dist/lenis.css";
+
+@plugin "daisyui" {
+  themes: chicboissons --default;
+}
+
+@plugin "daisyui/theme" {
+  name: "chicboissons";
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+
+  --color-base-100: #ffffff;
+  --color-base-200: #f5f7f2;
+  --color-base-300: #dce3d2;
+  --color-base-content: #0a0a0a;
+
+  --color-primary: #88dc09;
+  --color-primary-content: #0a0a0a;
+
+  --color-secondary: #3f8f00;
+  --color-secondary-content: #0a0a0a;
+
+  --color-accent: #eaf6d4;
+  --color-accent-content: #0a0a0a;
+
+  --color-neutral: #0a0a0a;
+  --color-neutral-content: #ffffff;
+
+  --color-info: #2563eb;
+  --color-info-content: #ffffff;
+  --color-success: #2f7a00;
+  --color-success-content: #ffffff;
+  --color-warning: #b45309;
+  --color-warning-content: #ffffff;
+  --color-error: #b91c1c;
+  --color-error-content: #ffffff;
+
+  --radius-selector: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-box: 1rem;
+
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@theme {
+  --color-vert-bulle: #88dc09;
+  --color-vert-profond: #3f8f00;
+  --color-vert-texte: #2f7a00;
+  --color-noir: #0a0a0a;
+  --color-perle: #f5f7f2;
+  --color-vert-pale: #eaf6d4;
+  --color-bordure: #dce3d2;
+  --color-gris-texte: #4b524a;
+  --color-gris-clair: #c9ccc4;
+
+  --font-sans: "Inter Variable", Inter, system-ui, sans-serif;
+  --font-titre: "Outfit Variable", Outfit, Inter, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-base-100 font-sans text-noir antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-titre text-noir;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-vert-profond);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .conteneur {
+    @apply mx-auto w-full max-w-[1200px] px-5 md:px-8;
+  }
+
+  .section {
+    @apply py-12 md:py-[72px];
+  }
+
+  .titre-section {
+    @apply text-[28px] leading-tight font-semibold md:text-[38px];
+  }
+  .chapeau {
+    @apply max-w-[720px] text-base leading-relaxed text-gris-texte md:text-lg;
+  }
+
+  .carte {
+    @apply flex flex-col gap-3 rounded-box border border-bordure bg-base-100 p-6;
+  }
+
+  .champ {
+    @apply input w-full border-bordure bg-base-100 text-base;
+  }
+  .libelle {
+    @apply mb-1.5 block font-semibold;
+  }
+  .facultatif {
+    @apply font-normal text-gris-texte;
+  }
+  .champ[aria-invalid="true"] {
+    @apply border-error;
+  }
+
+  .lien-fleche {
+    @apply inline-flex min-h-11 items-center gap-1.5 font-semibold text-vert-texte underline underline-offset-4 hover:text-noir;
+  }
+}

@@ -1,0 +1,110 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Icone from "../components/Icone.astro";
+import { Image } from "astro:assets";
+import photoBanniere from "../assets/images/accueil/hero-canettes.jpg";
+import LogosClients from "../components/LogosClients.astro";
+import BandeauDevis from "../components/BandeauDevis.astro";
+import Etapes from "../components/Etapes.astro";
+import ChiffresCles from "../components/ChiffresCles.astro";
+import { offres, lienDevis, chemin } from "../data/site";
+
+const chiffresCles = [
+  { titre: "Depuis 2004", texte: "Fabricant à Lille" },
+  { titre: "Dès 288 canettes", texte: "Idéal pour un événement" },
+  { titre: "Échantillons gratuits", texte: "Avant de commander" },
+  { titre: "48 à 72 h", texte: "Expédition Energetik" },
+];
+
+const etapes = [
+  { titre: "Votre demande", texte: "Vous remplissez le formulaire de devis en 2 minutes." },
+  { titre: "Devis et échantillon", texte: "On vous répond avec un prix et un échantillon gratuit." },
+  { titre: "Validation du visuel", texte: "Vous validez le BAT (le visuel final avant impression)." },
+  { titre: "Production et livraison", texte: "On produit à Lille et on livre en France et à l’international." },
+];
+---
+
+<Layout titre="Accueil">
+  <section class="bg-perle py-10 md:py-[72px]">
+    <div class="conteneur grid items-center gap-8 md:grid-cols-2 md:gap-10">
+      <div class="flex flex-col gap-5">
+        <h1 class="text-[34px] leading-[1.1] font-bold md:text-[44px] lg:text-[52px]">
+          Une boisson à votre image, livrée sans prise de tête
+        </h1>
+        <p class="text-base leading-relaxed text-gris-texte md:text-lg">
+          Fabricant de boissons sans alcool à Lille depuis 2004. On personnalise vos canettes, on crée votre
+          recette, ou on vous livre notre gamme Energetik.
+        </p>
+        <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <a href={lienDevis} class="btn btn-primary btn-lg text-base">Demander un devis</a>
+          <a href="#offres" class="btn btn-outline btn-lg border-2 border-noir bg-base-100 text-base hover:bg-noir hover:text-white">
+            Voir nos offres
+          </a>
+        </div>
+      </div>
+      <Image
+        src={photoBanniere}
+        alt="Canettes personnalisées pour différentes marques"
+        widths={[600, 900, 1200]}
+        sizes="(min-width: 1200px) 560px, (min-width: 768px) 46vw, 100vw"
+        loading="eager"
+        fetchpriority="high"
+        class="aspect-[3/2] w-full rounded-box bg-white object-cover"
+      />
+    </div>
+  </section>
+
+  <ChiffresCles chiffres={chiffresCles} label="Chic Boissons en bref" />
+
+  <section id="offres" class="section scroll-mt-20">
+    <div class="conteneur flex flex-col gap-8">
+      <div class="flex flex-col gap-2">
+        <h2 class="titre-section">Nos 3 offres</h2>
+        <p class="chapeau">
+          Choisissez ce qui correspond à votre projet.
+        </p>
+      </div>
+      <ul class="grid gap-6 md:grid-cols-3">
+        {
+          offres.map((offre) => (
+            <li class="carte">
+              <Image
+                src={offre.photo}
+                alt={offre.altPhoto}
+                widths={[400, 700]}
+                sizes="(min-width: 768px) 360px, 100vw"
+                class:list={["aspect-[3/2] w-full rounded-box", offre.cadrage]}
+              />
+              <h3 class="text-2xl leading-snug font-semibold">{offre.titre}</h3>
+              <p class="flex-1 leading-relaxed text-gris-texte">{offre.texte}</p>
+              <a href={offre.href} class="lien-fleche self-start">
+                Découvrir<span class="sr-only"> : {offre.titre}</span>
+                <Icone nom="fleche" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <Etapes titre="Comment ça marche ?" etapes={etapes} />
+
+  <section class="section">
+    <div class="conteneur flex flex-col gap-8">
+      <div class="flex flex-col gap-2">
+        <h2 class="titre-section">Ils nous font confiance</h2>
+        <p class="chapeau">
+          Depuis 2004, des grandes marques, des agences et des organisateurs d’événements.
+        </p>
+      </div>
+      <LogosClients />
+      <a href={chemin("/references")} class="lien-fleche self-start">
+        Voir toutes nos références
+        <Icone nom="fleche" />
+      </a>
+    </div>
+  </section>
+
+  <BandeauDevis />
+</Layout>

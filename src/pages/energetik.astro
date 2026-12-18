@@ -1,0 +1,94 @@
+---
+import Layout from "../layouts/Layout.astro";
+import EnTetePage from "../components/EnTetePage.astro";
+import BandeauDevis from "../components/BandeauDevis.astro";
+import Icone from "../components/Icone.astro";
+import { formatsEnergetik, chemin } from "../data/site";
+import { Image } from "astro:assets";
+import photoEnTete from "../assets/images/energetik/hero-energetik.jpeg";
+import canette25cl from "../assets/images/energetik/25cl.png";
+import bouteille1l from "../assets/images/energetik/1L.png";
+import bouteille15l from "../assets/images/energetik/1.5L.png";
+import bib10l from "../assets/images/energetik/10L.png";
+
+const photosFormats: Record<string, ImageMetadata> = {
+  "canette-25cl": canette25cl,
+  "bouteille-1l": bouteille1l,
+  "bouteille-1-5l": bouteille15l,
+  "bib-10l": bib10l,
+};
+
+const lienDevis = chemin("/devis?offre=energetik");
+
+const formats = formatsEnergetik.map((f) => ({
+  ...f,
+  photo: photosFormats[f.cle],
+  minimumTexte: `${f.minimum.toLocaleString("fr-FR")} ${f.unite}`,
+  lien: `${lienDevis}&format=${f.cle}`,
+}));
+---
+
+<Layout
+  titre="Energetik"
+  description="Energetik, la boisson énergisante made in Lille. En canette, bouteille ou BIB, expédiée sous 48 à 72 h."
+>
+  <EnTetePage
+    ariane="Energetik"
+    titre="Energetik, l’énergie made in Lille"
+    chapeau="Notre boisson énergisante maison, en canette, bouteille ou BIB. Prête à livrer, expédiée sous 48 à 72 h."
+    photo={photoEnTete}
+    altPhoto="Gamme Energetik : BIB 10 L, bouteilles 1,5 L et 1 L, canette 25 cl"
+  >
+    <a href={lienDevis} class="btn btn-primary btn-lg text-base">Demander un devis</a>
+  </EnTetePage>
+
+  <section class="section">
+    <div class="conteneur flex flex-col gap-8">
+      <div class="flex flex-col gap-2">
+        <h2 class="titre-section">La gamme</h2>
+        <p class="chapeau">
+          Energetik Energy Drink, à la taurine et à la caféine (20 mg / 100 ml). 4 formats, tous expédiés sous 48 à 72 h.
+        </p>
+      </div>
+      <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          formats.map((f) => (
+            <li class="carte">
+              <div class="relative aspect-square rounded-box bg-perle">
+                <Image src={f.photo} alt={`Energetik ${f.libelle}`} height={400} class="absolute inset-0 h-full w-full object-contain p-6" />
+              </div>
+              <h3 class="text-xl leading-snug font-semibold">{f.libelle}</h3>
+              <dl class="flex flex-1 flex-col gap-2">
+                <div>
+                  <dt class="text-sm text-gris-texte">Minimum</dt>
+                  <dd class="font-semibold">{f.minimumTexte}</dd>
+                </div>
+                <div>
+                  <dt class="text-sm text-gris-texte">Conditionnement</dt>
+                  <dd>{f.conditionnement}</dd>
+                </div>
+              </dl>
+              <a href={f.lien} class="lien-fleche self-start">
+                Devis<span class="sr-only"> : {f.libelle}</span>
+                <Icone nom="fleche" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="text-sm text-gris-texte">
+        Prix HT, droits d’accises compris. DLUO jusqu’à 18 à 24 mois sur canettes.
+      </p>
+      <a href="#" download class="lien-fleche self-start">
+        Télécharger la fiche technique
+        <Icone nom="telecharger" />
+      </a>
+    </div>
+  </section>
+
+  <BandeauDevis
+    titre="Commander Energetik"
+    texte="Demandez votre devis : expédition sous 48 à 72 h après validation."
+    href={lienDevis}
+  />
+</Layout>

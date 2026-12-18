@@ -1,0 +1,39 @@
+---
+import Layout from "../layouts/Layout.astro";
+import EnTetePage from "./EnTetePage.astro";
+
+interface Props {
+  titre: string;
+  chapeau: string;
+  sections: string[];
+}
+
+const { titre, chapeau, sections } = Astro.props;
+
+const lorem = [
+  "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus. Suspendisse lectus tortor, dignissim sit amet, adipiscing nec, ultricies sed, dolor. Cras elementum ultrices diam. Maecenas ligula massa, varius a, semper congue, euismod non, mi.",
+  "Proin porttitor, orci nec nonummy molestie, enim est eleifend mi, non fermentum diam nisl sit amet erat. Duis semper. Duis arcu massa, scelerisque vitae, consequat in, pretium a, enim. Pellentesque congue. Ut in risus volutpat libero pharetra tempor.",
+];
+---
+
+<Layout titre={titre} noindex>
+  <EnTetePage ariane={titre} titre={titre} chapeau={chapeau} />
+
+  <div class="section">
+    <div class="conteneur flex max-w-[820px] flex-col gap-10">
+      {
+        sections.map((s, i) => (
+          <section class="flex flex-col gap-3">
+            <h2 class="text-2xl font-semibold">
+              {i + 1}. {s}
+            </h2>
+            {lorem.map((p) => (
+              <p class="leading-relaxed text-gris-texte">{p}</p>
+            ))}
+          </section>
+        ))
+      }
+      <p class="text-sm text-gris-texte">Dernière mise à jour : décembre 2026.</p>
+    </div>
+  </div>
+</Layout>

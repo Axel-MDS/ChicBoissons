@@ -1,0 +1,31 @@
+---
+import { coordonnees, lienDevis } from "../data/site";
+
+interface Props {
+  titre?: string;
+  texte?: string;
+  href?: string;
+}
+
+const {
+  titre = "Un projet ? Recevez votre devis gratuit",
+  texte = `Réponse sous ${coordonnees.delaiReponse}. Échantillons gratuits et frais de port remboursés sur la 1re commande.`,
+  href = lienDevis,
+} = Astro.props;
+---
+
+<section class="section">
+  <div class="conteneur">
+    <div
+      class="flex flex-col items-start gap-6 rounded-3xl bg-neutral p-7 text-neutral-content md:flex-row md:items-center md:justify-between md:p-12"
+    >
+      <div class="flex flex-col gap-2">
+        <h2 class="text-[28px] leading-tight font-semibold text-white md:text-[38px]">{titre}</h2>
+        <p class="text-base leading-relaxed text-[#D7DCD2] md:text-lg">
+          <slot>{texte}</slot>
+        </p>
+      </div>
+      <a href={href} class="btn btn-primary btn-lg w-full shrink-0 text-base md:w-auto">Demander un devis</a>
+    </div>
+  </div>
+</section>

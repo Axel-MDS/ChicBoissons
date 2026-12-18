@@ -1,0 +1,44 @@
+---
+import { Image } from "astro:assets";
+import { clients, type Client } from "../data/site";
+
+interface Props {
+  liste?: Client[];
+}
+
+const { liste = clients } = Astro.props;
+---
+
+<ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-4 lg:grid-cols-5">
+  {
+    liste.map((client) => (
+      <li
+        tabindex={client.canette ? "0" : undefined}
+        class:list={[
+          "group relative flex aspect-square items-center justify-center overflow-hidden rounded-box border border-bordure bg-base-100 p-6 outline-offset-2",
+          client.canette && "cursor-pointer",
+        ]}
+      >
+        {client.logo ? (
+          <Image
+            src={client.logo}
+            alt={client.nom}
+            width={240}
+            class="max-h-20 w-auto max-w-[75%] object-contain transition-opacity duration-300 group-hover:opacity-0 group-focus:opacity-0"
+          />
+        ) : (
+          <span class="text-center font-titre text-lg font-semibold text-gris-texte">{client.nom}</span>
+        )}
+        {client.canette && (
+          <Image
+            src={client.canette}
+            alt={`Canette personnalisée ${client.nom}`}
+            widths={[300, 500]}
+            sizes="(min-width: 1024px) 230px, (min-width: 640px) 33vw, 50vw"
+            class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus:opacity-100 motion-reduce:transition-none"
+          />
+        )}
+      </li>
+    ))
+  }
+</ul>

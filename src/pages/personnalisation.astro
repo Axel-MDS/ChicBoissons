@@ -1,0 +1,125 @@
+---
+import Layout from "../layouts/Layout.astro";
+import EnTetePage from "../components/EnTetePage.astro";
+import ChiffresCles from "../components/ChiffresCles.astro";
+import Etapes from "../components/Etapes.astro";
+import PhotoRealisation from "../components/PhotoRealisation.astro";
+import { realisations, chemin } from "../data/site";
+import BandeauDevis from "../components/BandeauDevis.astro";
+import Icone from "../components/Icone.astro";
+
+const lienDevis = chemin("/devis?offre=personnalisation");
+
+const chiffres = [
+  { titre: "Dès 288 canettes", texte: "Soit 12 caisses" },
+  { titre: "Environ 15 jours", texte: "Délai canettes" },
+  { titre: "Échantillon gratuit", texte: "Avant de commander" },
+  { titre: "Port remboursé", texte: "Sur la 1re commande" },
+];
+
+const formats = [
+  { titre: "Canette 25 cl", minimum: "288 canettes (12 caisses)", delai: "environ 15 jours", photo: photoCanette },
+  { titre: "Bouteille 1 L ou 1,5 L", minimum: "4 536 bouteilles (1 L) ou 3 024 bouteilles (1,5 L)", delai: "6 à 8 semaines", photo: photoBouteille },
+  { titre: "BIB 10 L (Bag-in-Box)", minimum: "96 BIB", delai: "6 à 8 semaines", photo: photoBib },
+];
+
+const etapes = [
+  { titre: "Choisissez la boisson", texte: "Energy drink ou soda, et le format." },
+  { titre: "Envoyez votre visuel", texte: "Sur notre gabarit, ou on vous aide à le créer." },
+  { titre: "Validez le BAT", texte: "Le visuel final, avant impression." },
+  { titre: "On produit et on livre", texte: "Environ 15 jours pour les canettes." },
+];
+
+const gabarits = [
+  { libelle: "Gabarit canette (PDF)", href: "#" },
+  { libelle: "Gabarit canette (Illustrator)", href: "#" },
+  { libelle: "Fiche ingrédients", href: "#" },
+];
+import { Image } from "astro:assets";
+import photoEnTete from "../assets/images/personnalisation/hero-canettes.jpg";
+import photoCanette from "../assets/images/personnalisation/25cl.png";
+import photoBouteille from "../assets/images/personnalisation/1L.png";
+import photoBib from "../assets/images/personnalisation/10L.png";
+---
+
+<Layout
+  titre="Personnalisation"
+  description="Canettes personnalisées à vos couleurs dès 288 canettes : événement, lancement ou cadeau d’entreprise. Échantillon gratuit."
+>
+  <EnTetePage
+    ariane="Personnalisation"
+    titre="Vos canettes à vos couleurs"
+    chapeau="Pour un événement, un lancement ou un cadeau d’entreprise : on habille nos boissons avec votre visuel."
+    photo={photoEnTete}
+    altPhoto="Canettes personnalisées pour différentes marques"
+  >
+    <a href={lienDevis} class="btn btn-primary btn-lg text-base">Demander un devis</a>
+    <a href={lienDevis} class="btn btn-outline btn-lg border-2 border-noir bg-base-100 text-base hover:bg-noir hover:text-white">
+      Recevoir un échantillon
+    </a>
+  </EnTetePage>
+
+  <ChiffresCles chiffres={chiffres} label="La personnalisation en bref" />
+
+  <section class="section">
+    <div class="conteneur flex flex-col gap-8">
+      <h2 class="titre-section">Choisissez votre format</h2>
+      <ul class="grid gap-6 md:grid-cols-3">
+        {
+          formats.map((f) => (
+            <li class="carte">
+              <div class="relative aspect-[3/2] rounded-box bg-perle">
+                <Image src={f.photo} alt={f.titre} height={300} class="absolute inset-0 h-full w-full object-contain p-5" />
+              </div>
+              <h3 class="text-2xl leading-snug font-semibold">{f.titre}</h3>
+              <p class="text-gris-texte"><strong class="text-noir">Minimum :</strong> {f.minimum}</p>
+              <p class="text-gris-texte"><strong class="text-noir">Délai :</strong> {f.delai}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <Etapes titre="Comment ça se passe ?" etapes={etapes} />
+
+  <section id="gabarits" class="section scroll-mt-20">
+    <div class="conteneur flex flex-col gap-8">
+      <div class="flex flex-col gap-2">
+        <h2 class="titre-section">Gabarits à télécharger</h2>
+        <p class="chapeau">Pour préparer votre visuel au bon format.</p>
+      </div>
+      <ul class="flex max-w-[720px] flex-col gap-3">
+        {
+          gabarits.map((g) => (
+            <li>
+              <a
+                href={g.href}
+                download
+                class="flex min-h-14 items-center justify-between rounded-[10px] border border-bordure px-5 text-noir no-underline transition-colors hover:border-noir hover:bg-perle"
+              >
+                <span>{g.libelle}</span>
+                <Icone nom="telecharger" taille={20} />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section pt-0 md:pt-0">
+    <div class="conteneur flex flex-col gap-8">
+      <h2 class="titre-section">Exemples de réalisations</h2>
+      <ul class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {realisations.slice(0, 4).map((r) => <li><PhotoRealisation realisation={r} /></li>)}
+      </ul>
+      <a href={chemin("/references")} class="lien-fleche self-start">
+        Voir toutes nos références
+        <Icone nom="fleche" />
+      </a>
+    </div>
+  </section>
+
+  <BandeauDevis href={lienDevis} />
+</Layout>

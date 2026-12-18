@@ -1,0 +1,24 @@
+---
+interface Props {
+  chiffres: { titre: string; texte: string }[];
+  label?: string;
+  titre?: string;
+}
+
+const { chiffres, label = "En bref", titre } = Astro.props;
+const colonnes = chiffres.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4";
+---
+
+<section class:list={[titre ? "section" : "py-8"]} aria-label={titre ? undefined : label}>
+  {titre && <div class="conteneur mb-8"><h2 class="titre-section">{titre}</h2></div>}
+  <ul class:list={["conteneur grid grid-cols-2 gap-3", colonnes]}>
+    {
+      chiffres.map((c) => (
+        <li class="flex flex-col gap-0.5 rounded-box border border-bordure px-5 py-4">
+          <span class="font-titre text-xl font-bold text-vert-profond md:text-2xl">{c.titre}</span>
+          <span class="text-sm text-gris-texte">{c.texte}</span>
+        </li>
+      ))
+    }
+  </ul>
+</section>

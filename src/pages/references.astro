@@ -1,0 +1,87 @@
+---
+import Layout from "../layouts/Layout.astro";
+import EnTetePage from "../components/EnTetePage.astro";
+import LogosClients from "../components/LogosClients.astro";
+import PhotoRealisation from "../components/PhotoRealisation.astro";
+import BandeauDevis from "../components/BandeauDevis.astro";
+import { realisations, categoriesRealisations } from "../data/site";
+
+const filtres = ["Tous", ...categoriesRealisations];
+---
+
+<Layout
+  titre="Références"
+  description="Ils nous font confiance depuis 2004 : grandes marques, agences et organisateurs d’événements. Découvrez nos réalisations."
+>
+  <EnTetePage
+    ariane="Références"
+    titre="Ils nous font confiance"
+    chapeau="Depuis 2004, des grandes marques, des agences et des organisateurs d’événements."
+  />
+
+  <section class="section">
+    <div class="conteneur flex flex-col gap-8">
+      <h2 class="titre-section">Nos clients</h2>
+      <LogosClients />
+    </div>
+  </section>
+
+  <section class="section bg-perle">
+    <div class="conteneur flex flex-col gap-8">
+      <h2 class="titre-section">Nos réalisations</h2>
+
+      <div class="flex flex-wrap gap-2.5" role="group" aria-label="Filtrer les réalisations">
+        {
+          filtres.map((f, i) => (
+            <button
+              type="button"
+              data-filtre={f}
+              aria-pressed={i === 0 ? "true" : "false"}
+              class="min-h-11 cursor-pointer rounded-full border border-bordure bg-base-100 px-[18px] text-noir transition-colors hover:border-noir aria-pressed:border-noir aria-pressed:bg-noir aria-pressed:text-white"
+            >
+              {f}
+            </button>
+          ))
+        }
+      </div>
+
+      <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-liste-realisations>
+        {
+          realisations.map((r) => (
+            <li class="carte" data-categorie={r.categorie}>
+              <PhotoRealisation realisation={r} />
+              <span class="badge badge-accent badge-sm">{r.categorie}</span>
+              <h3 class="text-xl leading-snug font-semibold">{r.client}</h3>
+              <p class="text-gris-texte">{r.description}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="sr-only" aria-live="polite" data-annonce-filtre></p>
+    </div>
+  </section>
+
+  <BandeauDevis />
+</Layout>
+
+<script>
+  const boutons = document.querySelectorAll<HTMLButtonElement>("[data-filtre]");
+  const cartes = document.querySelectorAll<HTMLElement>("[data-liste-realisations] > li");
+  const annonce = document.querySelector("[data-annonce-filtre]");
+
+  boutons.forEach((bouton) => {
+    bouton.addEventListener("click", () => {
+      const filtre = bouton.dataset.filtre;
+      boutons.forEach((b) => b.setAttribute("aria-pressed", String(b === bouton)));
+
+      let visibles = 0;
+      cartes.forEach((carte) => {
+        const afficher = filtre === "Tous" || carte.dataset.categorie === filtre;
+        carte.hidden = !afficher;
+        if (afficher) visibles++;
+      });
+
+      if (annonce) annonce.textContent = `${visibles} réalisation${visibles > 1 ? "s" : ""} affichée${visibles > 1 ? "s" : ""}`;
+    });
+  });
+</script>

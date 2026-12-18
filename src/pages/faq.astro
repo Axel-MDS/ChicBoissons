@@ -1,0 +1,103 @@
+---
+import Layout from "../layouts/Layout.astro";
+import EnTetePage from "../components/EnTetePage.astro";
+import BandeauDevis from "../components/BandeauDevis.astro";
+import { coordonnees, chemin } from "../data/site";
+
+type Question = { question: string; reponse: string; lien?: { texte: string; href: string; suite?: string } };
+
+const rubriques: { titre: string; questions: Question[] }[] = [
+  {
+    titre: "Commande et quantités",
+    questions: [
+      {
+        question: "Quelle est la quantité minimum ?",
+        reponse: "288 canettes de 25 cl (12 caisses), 4 536 bouteilles de 1 L, 3 024 bouteilles de 1,5 L ou 96 BIB de 10 L.",
+      },
+      { question: "Les prix sont-ils HT ?", reponse: "Oui, nos prix sont HT et comprennent les droits d’accises." },
+      { question: "Comment je paie ?", reponse: "Après validation du devis : 30 % d’acompte à la commande, le solde à la livraison, par virement ou carte bancaire." },
+    ],
+  },
+  {
+    titre: "Délais et livraison",
+    questions: [
+      {
+        question: "Quels sont les délais ?",
+        reponse:
+          "48 à 72 h pour Energetik, environ 15 jours pour les canettes personnalisées, 6 à 8 semaines pour bouteilles et BIB.",
+      },
+      {
+        question: "Où livrez-vous ?",
+        reponse: "En France, en Europe et à l’international (DOM-TOM, Maghreb, Afrique).",
+      },
+      {
+        question: "Combien de temps se conservent les boissons ?",
+        reponse: "Jusqu’à 18 à 24 mois pour les canettes (DLUO).",
+      },
+    ],
+  },
+  {
+    titre: "Échantillons et personnalisation",
+    questions: [
+      {
+        question: "Puis-je recevoir un échantillon ?",
+        reponse: "Oui, gratuitement, et les frais de port sont remboursés sur la 1re commande.",
+      },
+      {
+        question: "Comment préparer mon visuel ?",
+        reponse: "Téléchargez notre gabarit sur la ",
+        lien: { texte: "page Personnalisation", href: chemin("/personnalisation"), suite: "." },
+      },
+      {
+        question: "Pouvez-vous créer ma propre recette ?",
+        reponse: "Oui, c’est notre offre ",
+        lien: { texte: "Création de boisson", href: chemin("/creation-de-boisson"), suite: "." },
+      },
+    ],
+  },
+];
+---
+
+<Layout
+  titre="FAQ"
+  description="Questions fréquentes : quantités minimum, prix, délais, livraison, échantillons gratuits et personnalisation de canettes."
+>
+  <EnTetePage
+    ariane="FAQ"
+    titre="Questions fréquentes"
+    chapeau="Toutes les réponses sont visibles directement, sans clic."
+  />
+
+  <div class="section">
+    <div class="conteneur flex flex-col gap-12 md:gap-16">
+      {
+        rubriques.map((rubrique) => (
+          <section class="flex flex-col gap-3">
+            <h2 class="titre-section mb-2">{rubrique.titre}</h2>
+            {rubrique.questions.map((q) => (
+              <div class="carte">
+                <h3 class="text-xl leading-snug font-semibold md:text-2xl">{q.question}</h3>
+                <p class="leading-relaxed text-gris-texte">
+                  {q.reponse}
+                  {q.lien && (
+                    <>
+                      <a href={q.lien.href} class="font-semibold text-vert-texte underline underline-offset-4 hover:text-noir">
+                        {q.lien.texte}
+                      </a>
+                      {q.lien.suite}
+                    </>
+                  )}
+                </p>
+              </div>
+            ))}
+          </section>
+        ))
+      }
+    </div>
+  </div>
+
+  <BandeauDevis titre="Pas trouvé votre réponse ?">
+    Appelez-nous au <a href={coordonnees.telephoneLien} class="font-semibold whitespace-nowrap text-white underline">{coordonnees.telephone}</a> ou demandez
+    directement votre devis.
+  </BandeauDevis>
+</Layout>

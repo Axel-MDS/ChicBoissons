@@ -1,0 +1,22 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { lienDevis, chemin } from "../data/site";
+---
+
+<Layout titre="Page introuvable" noindex>
+  <section class="bg-perle py-20 md:py-28">
+    <div class="conteneur flex flex-col items-center gap-5 text-center">
+      <p class="font-titre text-[96px] leading-none font-bold text-vert-profond md:text-[140px]" aria-hidden="true">404</p>
+      <h1 class="text-[32px] leading-tight font-bold md:text-[44px]">Oups, cette page n’existe pas</h1>
+      <p class="chapeau">
+        Elle a peut-être été déplacée, ou l’adresse contient une faute de frappe. Pas de panique, on vous ramène.
+      </p>
+      <div class="mt-2 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
+        <a href={chemin("/")} class="btn btn-primary btn-lg text-base">Retour à l’accueil</a>
+        <a href={lienDevis} class="btn btn-outline btn-lg border-2 border-noir bg-base-100 text-base hover:bg-noir hover:text-white">
+          Demander un devis
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

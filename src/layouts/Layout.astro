@@ -1,0 +1,65 @@
+---
+import { chemin } from "../data/site";
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+
+interface Props {
+  titre: string;
+  description?: string;
+  noindex?: boolean;
+}
+
+const {
+  titre,
+  noindex = false,
+  description = "Chic Boissons, fabricant de boissons sans alcool à Lille depuis 2004 : canettes personnalisées, création de boisson et gamme Energetik.",
+} = Astro.props;
+
+const titreComplet = titre === "Accueil" ? "Chic Boissons – Boissons et canettes personnalisées à Lille" : `${titre} – Chic Boissons`;
+---
+
+<!doctype html>
+<html lang="fr" data-theme="chicboissons">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="only light" />
+    <link rel="icon" type="image/png" href={chemin("/favicon.png")} />
+    <link rel="apple-touch-icon" href={chemin("/logos/icone.png")} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="generator" content={Astro.generator} />
+    <title>{titreComplet}</title>
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <a
+      href="#contenu"
+      class="btn btn-primary sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60]"
+    >
+      Aller au contenu
+    </a>
+    <Header />
+    <main id="contenu" tabindex="-1" class="flex-1 outline-none">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<script>
+  import Lenis from "lenis";
+
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    new Lenis({
+      autoRaf: true,
+      lerp: 0.1,
+      anchors: { offset: -90 },
+    });
+  }
+
+  document.querySelector('a[href="#contenu"]')?.addEventListener("click", () => {
+    document.getElementById("contenu")?.focus({ preventScroll: true });
+  });
+</script>
+

@@ -1,0 +1,132 @@
+---
+import Layout from "../layouts/Layout.astro";
+import EnTetePage from "../components/EnTetePage.astro";
+import Icone from "../components/Icone.astro";
+import { coordonnees } from "../data/site";
+
+const motifs = ["Demande de devis", "Échantillon", "Projet de création de boisson", "Presse", "Autre"];
+
+const position = { lat: 50.6271, lon: 3.0309 };
+const marge = { lat: 0.004, lon: 0.008 };
+const carte = {
+  integration: `https://www.openstreetmap.org/export/embed.html?bbox=${position.lon - marge.lon},${position.lat - marge.lat},${position.lon + marge.lon},${position.lat + marge.lat}&layer=mapnik&marker=${position.lat},${position.lon}`,
+  lien: `https://www.openstreetmap.org/?mlat=${position.lat}&mlon=${position.lon}#map=16/${position.lat}/${position.lon}`,
+};
+---
+
+<Layout titre="Contact" description="Contactez Chic Boissons à Lille : téléphone, e-mail, adresse et formulaire de contact.">
+  <EnTetePage ariane="Contact" titre="Contactez-nous" chapeau="Une question, un projet ? On vous répond rapidement." />
+
+  <section class="section">
+    <div class="conteneur grid gap-10 lg:grid-cols-2 lg:gap-12">
+      <div class="flex flex-col gap-6">
+        <h2 class="text-2xl font-semibold">Nos coordonnées</h2>
+        <ul class="flex flex-col gap-5">
+          <li class="flex items-start gap-3.5">
+            <span class="flex size-11 shrink-0 items-center justify-center rounded-[10px] bg-perle"><Icone nom="telephone" taille={20} /></span>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-semibold">Téléphone</span>
+              <a href={coordonnees.telephoneLien} class="text-[17px] text-noir underline underline-offset-4">{coordonnees.telephone}</a>
+            </div>
+          </li>
+          <li class="flex items-start gap-3.5">
+            <span class="flex size-11 shrink-0 items-center justify-center rounded-[10px] bg-perle"><Icone nom="email" taille={20} /></span>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-semibold">Email</span>
+              <a href={`mailto:${coordonnees.email}`} class="text-[17px] text-noir underline underline-offset-4">{coordonnees.email}</a>
+            </div>
+          </li>
+          <li class="flex items-start gap-3.5">
+            <span class="flex size-11 shrink-0 items-center justify-center rounded-[10px] bg-perle"><Icone nom="lieu" taille={20} /></span>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-semibold">Adresse</span>
+              <address class="text-[17px] not-italic">{coordonnees.adresse}</address>
+            </div>
+          </li>
+          <li class="flex items-start gap-3.5">
+            <span class="flex size-11 shrink-0 items-center justify-center rounded-[10px] bg-perle"><Icone nom="horloge" taille={20} /></span>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-semibold">Horaires</span>
+              <span class="text-[17px]">Du lundi au vendredi, 9h-12h / 14h-17h</span>
+            </div>
+          </li>
+        </ul>
+        <div class="flex flex-col gap-2">
+          <iframe
+            src={carte.integration}
+            title={`Carte : ${coordonnees.adresse}`}
+            loading="lazy"
+            class="aspect-video w-full rounded-box border border-bordure"
+          ></iframe>
+          <a href={carte.lien} target="_blank" rel="noopener" class="self-start text-sm text-gris-texte underline underline-offset-4 hover:text-noir">
+            Voir la carte en grand<span class="sr-only"> (ouvre OpenStreetMap dans un nouvel onglet)</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="rounded-box border border-bordure p-6 md:p-8">
+        <h2 class="mb-6 text-2xl font-semibold">Écrivez-nous</h2>
+
+        <form class="flex flex-col gap-5" data-formulaire-contact novalidate>
+          <p class="text-sm text-gris-texte">Les champs marqués d’un * sont obligatoires.</p>
+          <div>
+            <label for="motif" class="libelle">Motif *</label>
+            <select id="motif" name="motif" required class="select champ">
+              <option value="">Choisir un motif</option>
+              {motifs.map((m) => <option>{m}</option>)}
+            </select>
+          </div>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="nom" class="libelle">Nom *</label>
+              <input id="nom" name="nom" type="text" required autocomplete="name" class="champ" />
+            </div>
+            <div>
+              <label for="email" class="libelle">Email *</label>
+              <input id="email" name="email" type="email" required autocomplete="email" class="champ" />
+            </div>
+          </div>
+          <div>
+            <label for="telephone" class="libelle">Téléphone <span class="facultatif">(facultatif)</span></label>
+            <input id="telephone" name="telephone" type="tel" autocomplete="tel" class="champ" />
+          </div>
+          <div>
+            <label for="message" class="libelle">Message *</label>
+            <textarea id="message" name="message" rows="4" required class="textarea champ h-auto !w-full"></textarea>
+          </div>
+
+          <p class="hidden text-error" role="alert" data-erreur>Merci de remplir les champs obligatoires.</p>
+
+          <button type="submit" class="btn btn-primary btn-lg self-start text-base">Envoyer mon message</button>
+        </form>
+
+        <div class="hidden flex-col items-start gap-3" data-confirmation tabindex="-1">
+          <span class="flex size-12 items-center justify-center rounded-full bg-primary"><Icone nom="valide" taille={24} /></span>
+          <p class="text-xl font-semibold">Merci, votre message est envoyé !</p>
+          <p class="text-gris-texte">On vous répond rapidement.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const formulaire = document.querySelector<HTMLFormElement>("[data-formulaire-contact]");
+  const erreur = document.querySelector<HTMLElement>("[data-erreur]");
+  const confirmation = document.querySelector<HTMLElement>("[data-confirmation]");
+
+  formulaire?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!formulaire.checkValidity()) {
+      erreur?.classList.remove("hidden");
+      formulaire.querySelectorAll<HTMLInputElement>("input, select, textarea").forEach((champ) => {
+        champ.setAttribute("aria-invalid", String(!champ.checkValidity()));
+      });
+      formulaire.querySelector<HTMLElement>(":invalid")?.focus();
+      return;
+    }
+    formulaire.classList.add("hidden");
+    confirmation?.classList.replace("hidden", "flex");
+    confirmation?.focus();
+  });
+</script>

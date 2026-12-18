@@ -1,0 +1,56 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import PhotoProvisoire from "./PhotoProvisoire.astro";
+import { chemin } from "../data/site";
+
+interface Props {
+  titre: string;
+  chapeau: string;
+  ariane: string;
+  photo?: ImageMetadata | string;
+  altPhoto?: string;
+}
+
+const { titre, chapeau, ariane, photo, altPhoto = "" } = Astro.props;
+---
+
+<section class="bg-perle py-10 md:py-16">
+  <div class:list={["conteneur grid items-center gap-8 md:gap-10", photo && "md:grid-cols-2"]}>
+    <div class="flex flex-col gap-5">
+      <nav aria-label="Fil d’Ariane">
+        <ol class="flex flex-wrap items-center gap-2 text-sm text-gris-texte">
+          <li><a href={chemin("/")} class="text-gris-texte underline underline-offset-4 hover:text-noir">Accueil</a></li>
+          <li aria-hidden="true">›</li>
+          <li aria-current="page" class="text-noir">{ariane}</li>
+        </ol>
+      </nav>
+      <h1 class="text-[34px] leading-[1.1] font-bold md:text-[44px] lg:text-[52px]">{titre}</h1>
+      <p class="chapeau">{chapeau}</p>
+      {
+        Astro.slots.has("default") && (
+          <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <slot />
+          </div>
+        )
+      }
+    </div>
+    {
+      typeof photo === "string" ? (
+        <PhotoProvisoire texte={photo} ratio="4/3" />
+      ) : (
+        photo && (
+          <Image
+            src={photo}
+            alt={altPhoto}
+            widths={[600, 900, 1200]}
+            sizes="(min-width: 1200px) 560px, (min-width: 768px) 46vw, 100vw"
+            loading="eager"
+            fetchpriority="high"
+            class="aspect-[4/3] w-full rounded-box bg-white object-cover"
+          />
+        )
+      )
+    }
+  </div>
+</section>

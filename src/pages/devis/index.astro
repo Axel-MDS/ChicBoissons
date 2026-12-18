@@ -1,0 +1,256 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import EnTetePage from "../../components/EnTetePage.astro";
+import BlocVisuel from "../../components/BlocVisuel.astro";
+import CanetteFond from "../../components/CanetteFond.astro";
+import { coordonnees, offresDevis, formatsEnergetik } from "../../data/site";
+
+const bonASavoir = [
+  "Minimums : 288 canettes de 25 cl, 4 536 bouteilles de 1 L, 3 024 bouteilles de 1,5 L, 96 BIB de 10 L",
+  "Délais : 48 à 72 h (Energetik), environ 15 jours (canettes perso.)",
+  "Prix indicatif : de 0,80 € à 1,50 € HT la canette personnalisée selon la quantité",
+  "Échantillon gratuit et port remboursé sur la 1re commande",
+];
+---
+
+<Layout
+  titre="Demander un devis"
+  description="Recevez votre devis gratuit en 2 minutes : canettes personnalisées, Energetik ou création de boisson. Sans engagement."
+>
+  <EnTetePage
+    ariane="Demander un devis"
+    titre="Recevez votre devis gratuit"
+    chapeau={`2 minutes pour remplir, réponse sous ${coordonnees.delaiReponse}. Sans engagement.`}
+  />
+
+  <section class="section relative overflow-x-clip">
+    <CanetteFond />
+    <div class="conteneur relative z-10 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-10">
+      <form
+        class="flex flex-col gap-6 lg:-mx-6 lg:-mt-6 lg:rounded-box lg:bg-base-100/50 lg:p-6 lg:backdrop-blur-md"
+        data-formulaire-devis
+        novalidate
+      >
+        <p class="text-sm text-gris-texte">Les champs marqués d’un * sont obligatoires.</p>
+
+        <fieldset class="flex flex-col gap-3">
+          <legend class="libelle mb-3 text-lg">Votre projet *</legend>
+          <div class="grid gap-3 md:grid-cols-3">
+            {
+              offresDevis.map((offre, i) => (
+                <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-bordure bg-base-100/70 p-4 transition-colors hover:border-vert-profond has-checked:border-2 has-checked:border-vert-profond has-checked:bg-vert-pale has-focus-visible:outline-3 has-focus-visible:outline-vert-profond">
+                  <input
+                    type="radio"
+                    name="offre"
+                    value={offre.cle}
+                    checked={i === 0}
+                    data-titre={offre.titre}
+                    data-aide={offre.aide}
+                    data-quantite={offre.quantiteParDefaut}
+                    data-unite={offre.unite}
+                    class="radio radio-sm mt-0.5 border-gris-texte checked:border-vert-profond checked:text-vert-profond"
+                  />
+                  <span class="flex flex-col gap-0.5">
+                    <span class="font-semibold">{offre.titre}</span>
+                    <span class="text-sm text-gris-texte">{offre.detail}</span>
+                  </span>
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
+
+        <div class="flex flex-col gap-6" data-bloc-energetik hidden>
+          <fieldset class="flex flex-col gap-3">
+            <legend class="libelle mb-3 text-lg">Format *</legend>
+            <p class="-mt-1 text-sm text-gris-texte" data-note-format hidden>Les sodas existent uniquement en canette 25 cl.</p>
+            <div class="grid grid-cols-2 gap-3 md:grid-cols-4">
+              {
+                formatsEnergetik.map((f, i) => (
+                  <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-bordure bg-base-100/70 p-4 transition-colors hover:border-vert-profond has-checked:border-2 has-checked:border-vert-profond has-checked:bg-vert-pale has-focus-visible:outline-3 has-focus-visible:outline-vert-profond has-disabled:cursor-not-allowed has-disabled:opacity-40 has-disabled:hover:border-bordure">
+                    <input
+                      type="radio"
+                      name="format"
+                      value={f.cle}
+                      checked={i === 0}
+                      data-titre={f.libelle}
+                      data-aide={f.aide}
+                      data-quantite={f.minimum}
+                      data-unite={f.unite}
+                      class="radio radio-sm mt-0.5 border-gris-texte checked:border-vert-profond checked:text-vert-profond"
+                    />
+                    <span class="flex flex-col gap-0.5">
+                      <span class="font-semibold">{f.libelle}</span>
+                      <span class="text-sm text-gris-texte">Dès {f.minimum.toLocaleString("fr-FR")} {f.unite}</span>
+                    </span>
+                  </label>
+                ))
+              }
+            </div>
+          </fieldset>
+        </div>
+
+        <BlocVisuel />
+
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label for="quantite" class="libelle">Quantité souhaitée (<span data-unite>canettes</span>) *</label>
+            <input id="quantite" name="quantite" type="number" min="1" inputmode="numeric" required placeholder="288" aria-describedby="aide-quantite" class="champ" />
+            <p id="aide-quantite" class="mt-1.5 text-sm text-gris-texte" data-aide-quantite>{offresDevis[0].aide}</p>
+          </div>
+          <div>
+            <label for="date" class="libelle">Date souhaitée <span class="facultatif">(facultatif)</span></label>
+            <input id="date" name="date" type="date" class="champ" />
+          </div>
+        </div>
+
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label for="nom" class="libelle">Nom et prénom *</label>
+            <input id="nom" name="nom" type="text" required autocomplete="name" class="champ" />
+          </div>
+          <div>
+            <label for="entreprise" class="libelle">Entreprise <span class="facultatif">(facultatif)</span></label>
+            <input id="entreprise" name="entreprise" type="text" autocomplete="organization" class="champ" />
+          </div>
+        </div>
+
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label for="email" class="libelle">E-mail pro *</label>
+            <input id="email" name="email" type="email" required autocomplete="email" class="champ" />
+          </div>
+          <div>
+            <label for="telephone" class="libelle">Téléphone *</label>
+            <input id="telephone" name="telephone" type="tel" required autocomplete="tel" class="champ" />
+          </div>
+        </div>
+
+        <div>
+          <label for="message" class="libelle">Votre message <span class="facultatif">(facultatif)</span></label>
+          <textarea id="message" name="message" rows="4" placeholder="Événement, visuel, goût…" class="textarea champ h-auto !w-full"></textarea>
+        </div>
+
+        <div class="rounded-xl bg-vert-pale p-4" aria-live="polite">
+          <span class="font-semibold">Récapitulatif</span>
+          <p class="text-gris-texte" data-recap>Personnalisation · quantité à préciser · date à préciser</p>
+        </div>
+
+        <p class="hidden text-error" role="alert" data-erreur>Merci de remplir les champs obligatoires et de respecter la quantité minimum.</p>
+
+        <div class="flex flex-col gap-3">
+          <button type="submit" class="btn btn-primary btn-lg w-full text-base sm:w-auto sm:self-start">Recevoir mon devis gratuit</button>
+          <p class="text-sm text-gris-texte">En envoyant ce formulaire, vous acceptez d’être recontacté par Chic Boissons.</p>
+        </div>
+      </form>
+
+      <aside class="flex flex-col gap-4 rounded-box bg-perle p-6 lg:sticky lg:top-24">
+        <h2 class="text-xl font-semibold">Bon à savoir</h2>
+        <ul class="flex flex-col gap-3">
+          {
+            bonASavoir.map((ligne) => (
+              <li class="flex gap-2.5 text-[15px] leading-normal">
+                <span aria-hidden="true" class="mt-2 size-2 shrink-0 rounded-full bg-vert-profond"></span>
+                {ligne}
+              </li>
+            ))
+          }
+        </ul>
+        <p class="border-t border-bordure pt-4">
+          Une question ?{" "}
+          <a href={coordonnees.telephoneLien} class="font-semibold whitespace-nowrap text-noir underline underline-offset-4">{coordonnees.telephone}</a>
+        </p>
+      </aside>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const formulaire = document.querySelector<HTMLFormElement>("[data-formulaire-devis]");
+
+  if (formulaire) {
+    const radios = formulaire.querySelectorAll<HTMLInputElement>('input[name="offre"]');
+    const quantite = formulaire.querySelector<HTMLInputElement>("#quantite")!;
+    const date = formulaire.querySelector<HTMLInputElement>("#date")!;
+    const aide = formulaire.querySelector<HTMLElement>("[data-aide-quantite]")!;
+    const recap = formulaire.querySelector<HTMLElement>("[data-recap]")!;
+    const erreur = formulaire.querySelector<HTMLElement>("[data-erreur]")!;
+
+    const blocEnergetik = formulaire.querySelector<HTMLElement>("[data-bloc-energetik]")!;
+    const libelleUnite = formulaire.querySelector<HTMLElement>("[data-unite]")!;
+    const noteFormat = formulaire.querySelector<HTMLElement>("[data-note-format]")!;
+
+    const coche = (nom: string) => formulaire.querySelector<HTMLInputElement>(`input[name="${nom}"]:checked`)!;
+    const estEnergetik = () => coche("offre").value === "energetik";
+    const boisson = () => formulaire.querySelector<HTMLInputElement>('input[name="boisson"]:checked');
+
+    const source = () => (estEnergetik() ? coche("format") : coche("offre"));
+
+    const texteRecap = () => {
+      const morceaux = [coche("offre").dataset.titre];
+      if (estEnergetik()) morceaux.push(...(boisson() ? [boisson()!.dataset.titre] : []), coche("format").dataset.titre);
+      const adhesif = formulaire.querySelector<HTMLInputElement>('input[name="adhesif"]:checked');
+      if (adhesif) morceaux.push(adhesif.dataset.titre);
+      morceaux.push(quantite.value ? `${quantite.value} ${source().dataset.unite}` : "quantité à préciser");
+      morceaux.push(date.value ? `pour le ${new Date(date.value).toLocaleDateString("fr-FR")}` : "date à préciser");
+      return morceaux.join(" · ");
+    };
+
+    const majRecap = () => (recap.textContent = texteRecap());
+
+    const majOffre = () => {
+      const energetik = estEnergetik();
+      blocEnergetik.hidden = !energetik;
+      blocEnergetik.querySelectorAll("input").forEach((champ) => (champ.disabled = !energetik));
+
+      if (energetik) {
+        const tousFormats = boisson()?.dataset.tousFormats !== "false";
+        const formats = formulaire.querySelectorAll<HTMLInputElement>('input[name="format"]');
+        formats.forEach((f, i) => {
+          f.disabled = !tousFormats && i > 0;
+          if (f.disabled && f.checked) formats[0].checked = true;
+        });
+        noteFormat.hidden = tousFormats;
+      }
+
+      const s = source();
+      aide.textContent = s.dataset.aide ?? "";
+      quantite.placeholder = s.dataset.quantite ?? "";
+      quantite.min = s.dataset.quantite || "1";
+      libelleUnite.textContent = s.dataset.unite ?? "";
+      majRecap();
+
+      const contenant = energetik ? coche("format").value : "canette-25cl";
+      document.documentElement.dataset.contenant = contenant;
+      document.dispatchEvent(new CustomEvent("devis:contenant", { detail: contenant }));
+    };
+
+    const parametres = new URLSearchParams(location.search);
+    const offreDemandee = parametres.get("offre");
+    radios.forEach((r) => {
+      if (r.value === offreDemandee) r.checked = true;
+    });
+    const formatDemande = parametres.get("format");
+    formulaire.querySelectorAll<HTMLInputElement>('input[name="format"]').forEach((f) => {
+      if (f.value === formatDemande) f.checked = true;
+    });
+    formulaire.querySelectorAll<HTMLInputElement>('input[type="radio"]').forEach((r) => r.addEventListener("change", majOffre));
+    quantite.addEventListener("input", majRecap);
+    date.addEventListener("input", majRecap);
+    majOffre();
+
+    formulaire.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!formulaire.checkValidity()) {
+        erreur.classList.remove("hidden");
+        formulaire.querySelectorAll<HTMLInputElement>("input:not([type=radio]), textarea").forEach((champ) => {
+          champ.setAttribute("aria-invalid", String(!champ.checkValidity()));
+        });
+        formulaire.querySelector<HTMLElement>(":invalid")?.focus();
+        return;
+      }
+      sessionStorage.setItem("recapDevis", texteRecap());
+      location.href = import.meta.env.BASE_URL.replace(/\/$/, "") + "/devis/merci";
+    });
+  }
+</script>

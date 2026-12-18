@@ -1,0 +1,125 @@
+---
+import Icone from "./Icone.astro";
+import { coordonnees, menuPrincipal, lienDevis, chemin } from "../data/site";
+
+const cheminActuel = Astro.url.pathname.replace(/\/$/, "") || "/";
+const estActif = (href: string) => cheminActuel === href || cheminActuel.startsWith(href + "/");
+---
+
+<header class="sticky top-0 z-50 border-b border-bordure bg-base-100">
+  <div class="conteneur flex items-center justify-between gap-4 py-2.5 lg:gap-6 lg:py-3">
+    <a href={chemin("/")} class="shrink-0">
+      <img
+        src={chemin("/logos/logo-clair.png")}
+        alt="Chic Boissons, retour à l’accueil"
+        width="870"
+        height="284"
+        class="block h-auto w-[140px] lg:w-[168px]"
+      />
+    </a>
+
+    <nav aria-label="Menu principal" class="hidden lg:block">
+      <ul class="flex gap-5 xl:gap-6">
+        {
+          menuPrincipal.map((lien) => (
+            <li>
+              <a
+                href={lien.href}
+                aria-current={estActif(lien.href) ? "page" : undefined}
+                class:list={[
+                  "block border-b-[3px] px-0.5 py-2.5 text-[15px] no-underline transition-colors hover:text-noir",
+                  estActif(lien.href)
+                    ? "border-vert-bulle font-semibold text-noir"
+                    : "border-transparent text-gris-texte",
+                ]}
+              >
+                {lien.libelle}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2 lg:gap-3.5">
+      <a
+        href={coordonnees.telephoneLien}
+        class="hidden items-center gap-1.5 font-semibold whitespace-nowrap text-noir no-underline xl:flex"
+      >
+        <Icone nom="telephone" />
+        {coordonnees.telephone}
+      </a>
+      <a
+        href={coordonnees.telephoneLien}
+        aria-label={`Appeler Chic Boissons au ${coordonnees.telephone}`}
+        class="btn btn-square btn-outline border-bordure xl:hidden"
+      >
+        <Icone nom="telephone" taille={20} />
+      </a>
+
+      <a href={lienDevis} class="btn btn-primary px-3.5 sm:px-5 lg:text-base">
+        <span class="sm:hidden lg:inline xl:hidden">Devis</span>
+        <span class="hidden sm:inline lg:hidden xl:inline">Demander un devis</span>
+      </a>
+
+      <button
+        type="button"
+        class="btn btn-square btn-outline border-bordure lg:hidden"
+        aria-controls="menu-mobile"
+        aria-expanded="false"
+        aria-label="Ouvrir le menu"
+        data-bouton-menu
+      >
+        <Icone nom="menu" taille={20} class="icone-ouvrir" />
+        <Icone nom="fermer" taille={20} class="icone-fermer hidden" />
+      </button>
+    </div>
+  </div>
+
+  <nav id="menu-mobile" aria-label="Menu principal" class="hidden border-t border-bordure bg-base-100 lg:hidden">
+    <ul class="conteneur flex flex-col py-2">
+      {
+        menuPrincipal.map((lien) => (
+          <li>
+            <a
+              href={lien.href}
+              aria-current={estActif(lien.href) ? "page" : undefined}
+              class:list={[
+                "flex min-h-12 items-center border-b border-bordure text-lg no-underline",
+                estActif(lien.href) ? "font-semibold text-noir" : "text-gris-texte",
+              ]}
+            >
+              {lien.libelle}
+            </a>
+          </li>
+        ))
+      }
+      <li class="pt-4 pb-2">
+        <a href={lienDevis} class="btn btn-primary btn-block">Demander un devis</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const bouton = document.querySelector<HTMLButtonElement>("[data-bouton-menu]");
+  const menu = document.getElementById("menu-mobile");
+
+  if (bouton && menu) {
+    bouton.addEventListener("click", () => {
+      const ouvert = bouton.getAttribute("aria-expanded") === "true";
+      bouton.setAttribute("aria-expanded", String(!ouvert));
+      bouton.setAttribute("aria-label", ouvert ? "Ouvrir le menu" : "Fermer le menu");
+      menu.classList.toggle("hidden", ouvert);
+      bouton.querySelector(".icone-ouvrir")?.classList.toggle("hidden", !ouvert);
+      bouton.querySelector(".icone-fermer")?.classList.toggle("hidden", ouvert);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && bouton.getAttribute("aria-expanded") === "true") {
+        bouton.click();
+        bouton.focus();
+      }
+    });
+  }
+</script>

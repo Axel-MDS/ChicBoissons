@@ -1,0 +1,52 @@
+---
+import { coordonnees, offres, chemin } from "../data/site";
+
+const liensInfos = [
+  { libelle: "Références", href: chemin("/references") },
+  { libelle: "FAQ", href: chemin("/faq") },
+  { libelle: "Contact", href: chemin("/contact") },
+  { libelle: "Mentions légales", href: chemin("/mentions-legales") },
+  { libelle: "CGV", href: chemin("/cgv") },
+];
+
+const classeLien = "text-[15px] text-gris-clair no-underline hover:text-white hover:underline";
+---
+
+<footer class="bg-neutral py-10 text-neutral-content md:py-14">
+  <div class="conteneur grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="flex flex-col gap-3">
+      <img src={chemin("/logos/logo-fonce.png")} alt="Chic Boissons" width="870" height="284" class="block h-auto w-40" />
+      <p class="text-[15px] leading-normal text-gris-clair">
+        Fabricant de boissons sans alcool à Lille depuis 2004
+      </p>
+    </div>
+
+    <nav aria-labelledby="pied-offres" class="flex flex-col gap-2.5">
+      <h2 id="pied-offres" class="font-sans text-base font-bold text-white">Nos offres</h2>
+      <ul class="flex flex-col gap-2.5">
+        {offres.map((o) => <li><a href={o.href} class={classeLien}>{o.titre}</a></li>)}
+      </ul>
+    </nav>
+
+    <nav aria-labelledby="pied-infos" class="flex flex-col gap-2.5">
+      <h2 id="pied-infos" class="font-sans text-base font-bold text-white">Infos</h2>
+      <ul class="flex flex-col gap-2.5">
+        {liensInfos.map((l) => <li><a href={l.href} class={classeLien}>{l.libelle}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="flex flex-col gap-2.5">
+      <h2 class="font-sans text-base font-bold text-white">Nous joindre</h2>
+      <a href={coordonnees.telephoneLien} class={classeLien}>{coordonnees.telephone}</a>
+      <a href={`mailto:${coordonnees.email}`} class={classeLien}>{coordonnees.email}</a>
+      <address class="text-[15px] text-gris-clair not-italic">{coordonnees.adresse}</address>
+      <p class="text-[15px] text-gris-clair">
+        <a href="#" class={classeLien}>LinkedIn</a> · <a href="#" class={classeLien}>Instagram</a>
+      </p>
+    </div>
+  </div>
+
+  <div class="conteneur mt-10 border-t border-white/15 pt-6">
+    <p class="text-sm text-gris-clair">© {new Date().getFullYear()} Chic Boissons. Tous droits réservés.</p>
+  </div>
+</footer>

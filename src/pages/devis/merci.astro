@@ -1,0 +1,45 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import EnTetePage from "../../components/EnTetePage.astro";
+import Icone from "../../components/Icone.astro";
+import { coordonnees, chemin } from "../../data/site";
+---
+
+<Layout titre="Demande de devis envoyée" noindex>
+  <EnTetePage
+    ariane="Demander un devis"
+    titre="Recevez votre devis gratuit"
+    chapeau={`2 minutes pour remplir, réponse sous ${coordonnees.delaiReponse}. Sans engagement.`}
+  />
+
+  <section class="section">
+    <div class="conteneur">
+      <div class="mx-auto flex max-w-[640px] flex-col items-center gap-5 rounded-box border border-bordure p-8 text-center md:p-12">
+        <span class="flex size-16 items-center justify-center rounded-full bg-primary text-primary-content">
+          <Icone nom="valide" taille={32} />
+        </span>
+        <h2 class="text-[28px] leading-tight font-semibold md:text-[34px]">Merci, votre demande est envoyée !</h2>
+        <p class="text-lg leading-relaxed text-gris-texte">
+          Nous revenons vers vous sous {coordonnees.delaiReponse} avec votre devis gratuit. Un e-mail de confirmation vient
+          de partir.
+        </p>
+        <div class="w-full rounded-xl bg-vert-pale p-4 text-left">
+          <span class="font-semibold">Votre demande :</span>
+          <p class="text-gris-texte" data-recap>Personnalisation · quantité et date à préciser</p>
+        </div>
+        <div class="flex w-full flex-col justify-center gap-3 sm:flex-row">
+          <a href={chemin("/")} class="btn btn-primary btn-lg text-base">Retour à l’accueil</a>
+          <a href={chemin("/devis")} class="btn btn-outline btn-lg border-2 border-noir bg-base-100 text-base hover:bg-noir hover:text-white">
+            Faire une autre demande
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const recap = sessionStorage.getItem("recapDevis");
+  const zone = document.querySelector("[data-recap]");
+  if (recap && zone) zone.textContent = recap;
+</script>

@@ -1,0 +1,127 @@
+---
+import Icone from "./Icone.astro";
+import { coordonnees, chemin } from "../data/site";
+
+const adhesifs = [
+  {
+    cle: "transparent",
+    libelle: "Adhésif transparent",
+    detail: "Le métal de la canette reste visible là où il n’y a pas d’encre.",
+  },
+  {
+    cle: "blanc",
+    libelle: "Adhésif blanc",
+    detail: "Fond blanc opaque : les couleurs ressortent fidèlement.",
+  },
+  {
+    cle: "transparent-blanc",
+    libelle: "Adhésif transparent avec blanc de soutien",
+    detail: "Transparent, avec du blanc sous les zones choisies pour les faire ressortir.",
+  },
+];
+
+const classeLigne = "grid gap-3 border-b border-dashed border-bordure py-5 md:grid-cols-[200px_minmax(0,1fr)] md:gap-6";
+---
+
+<section class="rounded-box border border-bordure bg-base-100/70 px-5 md:px-6" aria-labelledby="titre-visuel">
+  <h2 id="titre-visuel" class="border-b border-dashed border-bordure py-5 text-xl font-semibold">Votre visuel</h2>
+
+  <fieldset class={classeLigne}>
+    <legend class="sr-only">Type d’adhésif</legend>
+    <p class="libelle mb-0" aria-hidden="true">Type d’adhésif *</p>
+    <div class="flex flex-col gap-2.5">
+      {
+        adhesifs.map((a, i) => (
+          <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-bordure p-3.5 transition-colors hover:border-vert-profond has-checked:border-vert-profond has-checked:bg-vert-pale has-focus-visible:outline-3 has-focus-visible:outline-vert-profond">
+            <input
+              type="radio"
+              name="adhesif"
+              value={a.cle}
+              required
+              checked={i === 0}
+              data-titre={a.libelle}
+              class="radio radio-sm mt-0.5 border-gris-texte checked:border-vert-profond checked:text-vert-profond"
+            />
+            <span class="flex flex-col gap-0.5">
+              <span class="font-semibold">{a.libelle}</span>
+              <span class="text-sm text-gris-texte">{a.detail}</span>
+            </span>
+          </label>
+        ))
+      }
+    </div>
+  </fieldset>
+
+  <div class={classeLigne}>
+    <p class="libelle mb-0">Créer votre visuel</p>
+    <div class="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <p class="text-gris-texte">Téléchargez un gabarit au format PDF ou PSD.</p>
+      <a href={chemin("/personnalisation#gabarits")} class="btn border-noir bg-noir text-white hover:bg-base-100 hover:text-noir">
+        <Icone nom="telecharger" />
+        Gabarits
+      </a>
+    </div>
+  </div>
+
+  <div class={classeLigne}>
+    <label for="visuel" class="libelle mb-0">Joindre votre visuel <span class="facultatif">(facultatif)</span></label>
+    <div>
+      <input
+        id="visuel"
+        name="visuel"
+        type="file"
+        accept=".pdf,.psd,.tif,.tiff,.png,.jpg,.jpeg,.svg,.webp,application/pdf,image/vnd.adobe.photoshop,image/tiff,image/png,image/jpeg,image/svg+xml,image/webp"
+        aria-describedby="aide-visuel"
+        class="file-input w-full border-bordure"
+      />
+      <p id="aide-visuel" class="mt-1.5 text-sm text-gris-texte" data-message-visuel>
+        Formats acceptés : PDF, PSD, TIFF, PNG, JPG, SVG (20 Mo max.)
+      </p>
+    </div>
+  </div>
+
+  <p class="py-5 text-sm leading-relaxed text-gris-texte">
+    Chic Boissons met à disposition un studio de création pour vous accompagner dans la réalisation de votre visuel.
+    N’hésitez pas à contacter notre designer : il trouvera avec vous la solution la plus adaptée. Joignable du lundi au
+    vendredi, de 9h à 12h et de 14h à 17h, au{" "}
+    <a href={coordonnees.telephoneLien} class="font-semibold whitespace-nowrap text-noir underline">{coordonnees.telephone}</a>{" "}
+    ou par e-mail à{" "}
+    <a href={`mailto:${coordonnees.email}`} class="font-semibold text-noir underline">{coordonnees.email}</a>.
+  </p>
+</section>
+
+<script>
+  const champ = document.querySelector<HTMLInputElement>("#visuel");
+  const message = document.querySelector<HTMLElement>("[data-message-visuel]");
+
+  if (champ && message) {
+    const messageDefaut = message.textContent;
+    const extensions = /\.(pdf|psd|tiff?|png|jpe?g|svg|webp)$/i;
+    const affichables = /^image\/(png|jpeg|svg\+xml|webp)$/;
+
+    champ.addEventListener("change", () => {
+      const fichier = champ.files?.[0] ?? null;
+      message.classList.remove("text-error");
+      message.textContent = messageDefaut;
+
+      if (fichier && !extensions.test(fichier.name)) {
+        message.textContent = "Format non pris en charge : PDF, PSD, TIFF, PNG, JPG ou SVG.";
+        message.classList.add("text-error");
+        champ.value = "";
+      } else if (fichier && fichier.size > 20 * 1024 * 1024) {
+        message.textContent = "Fichier trop lourd : 20 Mo maximum.";
+        message.classList.add("text-error");
+        champ.value = "";
+      } else if (fichier) {
+        message.textContent = `« ${fichier.name} » ajouté.`;
+      }
+
+      const valide = champ.files?.[0] ?? null;
+      const image = valide && affichables.test(valide.type) ? valide : null;
+      document.documentElement.dispatchEvent(new CustomEvent("devis:visuel", { detail: image }));
+      (window as unknown as { visuelDevis?: File | null }).visuelDevis = image;
+    });
+
+    if (champ.files?.length) champ.dispatchEvent(new Event("change"));
+  }
+</script>

@@ -1,0 +1,42 @@
+---
+import { Image } from "astro:assets";
+import type { Realisation } from "../data/site";
+
+interface Props {
+  realisation: Realisation;
+  class?: string;
+}
+
+const { realisation, class: classe } = Astro.props;
+const largeurs = [400, 600, 800];
+const tailles = "(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw";
+---
+
+<div
+  tabindex="0"
+  class:list={[
+    "group relative aspect-square w-full cursor-pointer overflow-hidden rounded-box bg-perle outline-offset-2",
+    classe,
+  ]}
+>
+  <Image
+    src={realisation.photo}
+    alt={`Évènement ${realisation.client}`}
+    widths={largeurs}
+    sizes={tailles}
+    class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 group-focus:scale-105 motion-reduce:transition-none"
+  />
+  <Image
+    src={realisation.canette}
+    alt={`Canette personnalisée ${realisation.client}`}
+    widths={largeurs}
+    sizes={tailles}
+    class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus:opacity-100 motion-reduce:transition-none"
+  />
+  <span
+    aria-hidden="true"
+    class="absolute right-3 bottom-3 rounded-full bg-noir/75 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-0 group-focus:opacity-0"
+  >
+    Voir la canette
+  </span>
+</div>

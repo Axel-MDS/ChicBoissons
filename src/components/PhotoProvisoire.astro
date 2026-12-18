@@ -1,0 +1,28 @@
+---
+interface Props {
+  texte: string;
+  ratio?: "4/3" | "3/2" | "16/9" | "1/1";
+  class?: string;
+}
+
+const { texte, ratio = "4/3", class: classe } = Astro.props;
+
+const ratios = {
+  "4/3": "aspect-[4/3]",
+  "3/2": "aspect-[3/2]",
+  "16/9": "aspect-video",
+  "1/1": "aspect-square",
+};
+---
+
+<div
+  role="img"
+  aria-label={texte}
+  class:list={[
+    "flex w-full items-center justify-center rounded-box bg-vert-pale p-2 text-center text-sm text-gris-texte",
+    ratios[ratio],
+    classe,
+  ]}
+>
+  {texte}
+</div>

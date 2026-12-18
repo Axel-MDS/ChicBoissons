@@ -1,0 +1,38 @@
+---
+---
+
+<div
+  class="pointer-events-none absolute top-0 left-[calc(50%-600px-230px)] z-0 hidden h-[780px] w-[440px] select-none lg:block"
+  aria-hidden="true"
+  data-canette-fond
+>
+</div>
+
+<script>
+  import type { Contenant } from "../scripts/apercu3d";
+
+  const zone = document.querySelector<HTMLElement>("[data-canette-fond]");
+  const grandEcran = window.matchMedia("(min-width: 1024px)");
+
+  if (zone && grandEcran.matches) {
+    (async () => {
+      try {
+        const { creerApercu } = await import("../scripts/apercu3d");
+        const apercu = creerApercu(zone);
+
+        apercu.choisirContenant((document.documentElement.dataset.contenant ?? "canette-25cl") as Contenant);
+        const visuel = (window as unknown as { visuelDevis?: File | null }).visuelDevis;
+        if (visuel) apercu.chargerVisuel(visuel).catch(() => {});
+
+        document.addEventListener("devis:contenant", (e) => {
+          apercu.choisirContenant((e as CustomEvent<Contenant>).detail);
+        });
+        document.documentElement.addEventListener("devis:visuel", (e) => {
+          apercu.chargerVisuel((e as CustomEvent<File | null>).detail).catch(() => {});
+        });
+      } catch {
+        zone.remove();
+      }
+    })();
+  }
+</script>

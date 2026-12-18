@@ -1,0 +1,71 @@
+---
+import { chemin } from "../data/site";
+import Layout from "../layouts/Layout.astro";
+import EnTetePage from "../components/EnTetePage.astro";
+import ChiffresCles from "../components/ChiffresCles.astro";
+import Etapes from "../components/Etapes.astro";
+import BandeauDevis from "../components/BandeauDevis.astro";
+
+const lienDevis = chemin("/devis?offre=creation");
+
+const creations = [
+  { titre: "Le goût", texte: "Une saveur sur mesure, testée avec vous." },
+  { titre: "La couleur", texte: "Une boisson qui ressemble à votre marque." },
+  { titre: "La recette complète", texte: "De l’idée jusqu’à la production à Lille." },
+];
+
+const etapes = [
+  { titre: "Votre cahier des charges", texte: "Vous nous décrivez votre idée." },
+  { titre: "Notre proposition", texte: "On vous propose une recette." },
+  { titre: "Tests et échantillons", texte: "Vous goûtez, on ajuste." },
+  { titre: "Production", texte: "On lance la fabrication." },
+];
+
+const bonASavoir = [
+  { titre: "Dès 5 000 unités", texte: "Pour une première production" },
+  { titre: "3 à 4 mois", texte: "Durée moyenne d’un projet" },
+  { titre: "Échantillons", texte: "Inclus pendant les tests" },
+];
+import photoEnTete from "../assets/images/creation/hero-creation.jpg";
+---
+
+<Layout
+  titre="Création de boisson"
+  description="Créez votre propre boisson sans alcool : notre équipe R&D crée une recette unique, goût et couleur, produite à Lille."
+>
+  <EnTetePage
+    ariane="Création de boisson"
+    titre="Créez votre propre boisson"
+    chapeau="Notre équipe R&D crée une recette unique, goût et couleur, à partir de votre cahier des charges."
+    photo={photoEnTete}
+    altPhoto="Canettes sur une ligne de production"
+  >
+    <a href={lienDevis} class="btn btn-primary btn-lg text-base">Demander un devis</a>
+  </EnTetePage>
+
+  <section class="section">
+    <div class="conteneur flex flex-col gap-8">
+      <h2 class="titre-section">Ce qu’on crée pour vous</h2>
+      <ul class="grid gap-6 md:grid-cols-3">
+        {
+          creations.map((c) => (
+            <li class="carte">
+              <h3 class="text-2xl leading-snug font-semibold">{c.titre}</h3>
+              <p class="text-gris-texte">{c.texte}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <Etapes titre="Les étapes du projet" etapes={etapes} />
+
+  <ChiffresCles titre="Bon à savoir" chiffres={bonASavoir} />
+
+  <BandeauDevis
+    titre="Parlez-nous de votre projet"
+    texte="Décrivez votre idée dans le formulaire de devis, on vous rappelle."
+    href={lienDevis}
+  />
+</Layout>
